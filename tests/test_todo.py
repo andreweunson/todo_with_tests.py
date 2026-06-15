@@ -13,21 +13,6 @@ from todo import (
         ugly_print
 )
 
-# Setup fixtures
-
-@pytest.fixture
-def empty_list()
-    """
-    Default starting state with two empty buckets.
-    """
-    return [[],[]]
-
-@pytest.fixture
-def sample_list()
-    """
-    Filled list simulating state.
-    """
-    return [["Eat", "Sleep"],["Clean", "Exercise"]]
 
 # add_task_to_now
     
