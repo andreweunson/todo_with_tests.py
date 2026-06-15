@@ -19,56 +19,136 @@ from todo import (
 )
 import pytest
 
+# --------------------------------------------------------
 # list_tasks
-"""
-Right now, the implementation appears to be expecting a flat list as an input. When given a list of lists,
-it will list all *n* lists. So the default behavior where n is three, will always return the full default 
-2d array. I will only be testing with a flat list to follow expected behavior, though more should be safeguarded.
+# --------------------------------------------------------
+class TestListTasks:
     """
-def test_list_empty_struct():
-    assert(list_tasks([])) == []
-
-def test_default_returns_three(flattened_list):
-    assert(list_tasks(flattened_list)) == ['Eat', 'Sleep', 'Clean']
-
-@pytest.mark.parametrize("num, expected",
-                         [
-                             (3, ['Eat', 'Sleep', 'Clean']),
-                             (0, []),
-                             (10, ['Eat', 'Sleep', 'Clean', 'Exercise'])
-                         ])
-def test_with_custom_num(flattened_list, num, expected):
-    assert(list_tasks(flattened_list, n=num)) == expected
-
-def test_list_reverse(flattened_list):
-    assert(list_tasks(flattened_list, from_beginning=False)) == ['Exercise','Clean','Sleep']
-
-def test_list_all_tasks(flattened_list):
-    assert(list_tasks(flattened_list, all_tasks=True)) == flattened_list
-
+    Right now, the implementation appears to be expecting a flat list as an input. When given a list of lists,
+    it will list all *n* lists. So the default behavior where n is three, will always return the full default 
+    2d array. I will only be testing with a flat list to follow expected behavior, though more should be safeguarded.
+        """
+    def test_list_empty_struct(self):
+        assert(list_tasks([])) == []
+    
+    def test_default_returns_three(self, flattened_list):
+        assert(list_tasks(flattened_list)) == ['Eat', 'Sleep', 'Clean']
+    
+    @pytest.mark.parametrize("num, expected",
+                             [
+                                 (3, ['Eat', 'Sleep', 'Clean']),
+                                 (0, []),
+                                 (10, ['Eat', 'Sleep', 'Clean', 'Exercise'])
+                             ])
+    def test_with_custom_num(self, flattened_list, num, expected):
+        assert(list_tasks(flattened_list, n=num)) == expected
+    
+    def test_list_reverse(self, flattened_list):
+        assert(list_tasks(flattened_list, from_beginning=False)) == ['Exercise','Clean','Sleep']
+    
+    def test_list_all_tasks(self, flattened_list):
+        assert(list_tasks(flattened_list, all_tasks=True)) == flattened_list
+    
+# --------------------------------------------------------
 # add_task_to_now
+# --------------------------------------------------------
+class TestAddTaskToNow:
+    def test_add_task(self, empty_list):
+        add_task_to_now('Eat', empty_list)
+        assert(empty_list[0][0]) == 'Eat'
+    
+    def test_add_to_already_filled_list(self, sample_list):
+        add_task_to_now('Classwork', sample_list)
+        assert(sample_list[0][0]) == "Classwork"
+    
+    def test_add_keeps_order(self, empty_list):
+        add_task_to_now('Sleep', empty_list)
+        add_task_to_now('Food', empty_list)
+        assert(empty_list[0]) == ['Food','Sleep']
 
+# --------------------------------------------------------
 # add_task_to_soon
+# --------------------------------------------------------
+class TestAddTaskToSoon:
+    def test_add_task(self, empty_list):
+        add_task_to_now('Eat', empty_list)
+        add_task_to_soon('Sleep', empty_list)
+        assert(empty_list[0][0]) == 'Eat'
+        assert(empty_list[0][1]) == 'Sleep'
+    
+    def test_add_to_already_filled_list(self, sample_list):
+        add_task_to_soon('Classwork', sample_list)
+        assert(sample_list[0][2]) == "Classwork"
+    
+    def test_add_keeps_order(self, empty_list):
+        add_task_to_soon('Food', empty_list)
+        add_task_to_soon('Sleep', empty_list)
+        assert(empty_list[0]) == ['Food','Sleep']
 
+# --------------------------------------------------------
 # add_task_to_later
+# --------------------------------------------------------
+class TestAddTaskToLater:
+    def test_add_task(self, empty_list):
+        add_task_to_later('Sleep', empty_list)
+        assert(empty_list[1][0]) == 'Sleep'
+    
+    def test_add_to_already_filled_list(self, sample_list):
+        add_task_to_later('Classwork', sample_list)
+        assert(sample_list[1][0]) == "Classwork"
+    
+    def test_add_keeps_order(self, empty_list):
+        add_task_to_later('Sleep', empty_list)
+        add_task_to_later('Food', empty_list)
+        assert(empty_list[1]) == ['Food','Sleep']
 
+# --------------------------------------------------------
 # add_task_to_maybe
+# --------------------------------------------------------
+class TestAddTaskToMaybe:
+    def test_appends_to_end(self, sample_list):
+        add_task_to_maybe('Sleep', sample_list)
+        assert(sample_list[1][-1]) == 'Sleep'
+    
+    def test_add_to_already_filled_list(self, sample_list):
+        add_task_to_later('Classwork', sample_list)
+        assert(sample_list[1][0]) == "Classwork"
+    
+    def test_add_keeps_order(self, empty_list):
+        add_task_to_later('Sleep', empty_list)
+        add_task_to_maybe('Food', empty_list)
+        assert(empty_list[1]) == ['Sleep','Food']
 
+
+# --------------------------------------------------------
 # write_tasks
+# --------------------------------------------------------
 
+# --------------------------------------------------------
 # load_tasks
+# --------------------------------------------------------
 
+# --------------------------------------------------------
 # delete_tasks
+# --------------------------------------------------------
 
-
-
+# --------------------------------------------------------
 # current_task
+# --------------------------------------------------------
 
+# --------------------------------------------------------
 # flatten
+# --------------------------------------------------------
 
+# --------------------------------------------------------
 # ugly_print
+# --------------------------------------------------------
 
+# --------------------------------------------------------
 # pretty_print
+# --------------------------------------------------------
 
+# --------------------------------------------------------
 # integration
+# --------------------------------------------------------
 
