@@ -177,6 +177,18 @@ class TestCurrentTask:
 # --------------------------------------------------------
 # flatten
 # --------------------------------------------------------
+class TestFlatten:
+    def test_flat_list_of_lists(self):
+        assert flatten([[1,2,3],[4,5,6]]) == [1,2,3,4,5,6]
+
+    def test_deep_nested_lists(self):
+        assert flatten([[1, [2, [3]]],[4,5,6]]) == [1,2,3,4,5,6]
+
+    def test_empty_list(self, empty_list):
+        assert flatten(empty_list) == []
+
+    def test_mixed_list(self):
+        assert flatten([[],['Eat'],[[['Sleep'],[]]]]) == ['Eat','Sleep']
 
 # --------------------------------------------------------
 # ugly_print
