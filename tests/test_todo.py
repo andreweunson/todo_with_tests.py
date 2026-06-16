@@ -145,10 +145,34 @@ class TestLoadTasks:
 # --------------------------------------------------------
 # delete_tasks
 # --------------------------------------------------------
+class TestDeleteTasks:
+    @pytest.mark.parametrize("position, expected",
+                             [
+                                 (0, [['Sleep'      ],['Clean','Exercise']]),
+                                 (1, [['Eat'        ],['Clean','Exercise']]),
+                                 (2, [['Eat','Sleep'],['Exercise'        ]]),
+                                 (3, [['Eat','Sleep'],['Clean'           ]]),
+                             ])
+    def test_delete_positional_item(self, sample_list, position, expected):
+        deleted = delete_task(position, sample_list)
+        assert sample_list == expected
 
 # --------------------------------------------------------
 # current_task
 # --------------------------------------------------------
+class TestCurrentTask:
+    """
+    Looks like implementation is expecting a flattened list, but unclear. 
+    Testing only on flattened list to match expected behavior.
+    """
+    def test_returns_first_task(self):
+        assert current_task(['Eat', 'Sleep']) == "Eat"
+
+    def test_empty_list(self):
+        assert(current_task([])) == "The task list is empty!"
+
+    def test_single_task(self):
+        assert(current_task(['One task'])) == "One task"
 
 # --------------------------------------------------------
 # flatten
