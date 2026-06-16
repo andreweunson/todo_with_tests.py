@@ -231,4 +231,3 @@ class TestUglyPrint:
         calls = [call.args[0] for call in mock_print.call_args_list]
         assert calls == ["Eat", "Sleep"]
 
-
