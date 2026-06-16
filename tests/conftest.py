@@ -8,6 +8,10 @@ import pytest
 # --------------
 
 @pytest.fixture
+def todo_file(tmp_path):
+    return tmp_path / "todo.yml"
+
+@pytest.fixture
 def empty_list():
     """
     Default starting state with two empty buckets.

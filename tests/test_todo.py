@@ -18,6 +18,8 @@ from todo import (
         ugly_print
 )
 import pytest
+from unittest.mock import patch, mock_open, MagicMock
+import yaml
 
 # --------------------------------------------------------
 # list_tasks
@@ -123,10 +125,22 @@ class TestAddTaskToMaybe:
 # --------------------------------------------------------
 # write_tasks
 # --------------------------------------------------------
+class TestWriteTasks:
+    def test_opens_file(self, todo_file, sample_list):
+        mocked = mock_open()
+        with patch('builtins.open', mocked):
+            write_tasks(sample_list, todo_file)
+        mocked.assert_called_once_with(todo_file, "w")
 
 # --------------------------------------------------------
 # load_tasks
 # --------------------------------------------------------
+class TestLoadTasks:
+    def test_opens_file(self, todo_file, sample_list):
+        mocked = mock_open()
+        with patch('builtins.open', mocked):
+            load_tasks(todo_file)
+        mocked.assert_called_once_with(todo_file, "r")
 
 # --------------------------------------------------------
 # delete_tasks
