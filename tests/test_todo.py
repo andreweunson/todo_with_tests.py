@@ -15,11 +15,13 @@ from todo import (
         current_task,
         flatten,
         pretty_print,
-        ugly_print
+        ugly_print,
+        get_args,
 )
 import pytest
 from unittest.mock import patch, mock_open, MagicMock
 import yaml
+
 
 # --------------------------------------------------------
 # list_tasks
@@ -191,14 +193,42 @@ class TestFlatten:
         assert flatten([[],['Eat'],[[['Sleep'],[]]]]) == ['Eat','Sleep']
 
 # --------------------------------------------------------
-# ugly_print
+# Pretty print
 # --------------------------------------------------------
+class TestPrettyPrint:
+    def test_empty_task_list(self):
+        with patch("builtins.print") as mock_print:
+            pretty_print([])
+        assert mock_print.call_count > 0
+
+    def test_borders(self):
+        with patch("builtins.print") as mock_print:
+            pretty_print(["Task"])
+        calls = [call.args[0] for call in mock_print.call_args_list]
+        assert calls[0] == calls[-1] and calls[0].startswith("#")
+
+    def test_all_lines_equal_width(self):
+        with patch("builtins.print") as mock_print:
+            pretty_print(["Test", "Really long test case"])
+        calls = [call.args[0] for call in mock_print.call_args_list]
+        print("This is calls:", calls)
+        # Create a set for line width deduplication, ensuring only 1 unique value (all equal width)
+        widths = {len(line) for line in calls}
+        assert len(widths) == 1
 
 # --------------------------------------------------------
-# pretty_print
+# Ugly print        
 # --------------------------------------------------------
+class TestUglyPrint:
+    def test_single_task(self):
+        with patch("builtins.print") as mock_print:
+            ugly_print(["Only task"])
+        mock_print.assert_called_once_with("Only task")
+    
+    def test_prints_tasks_in_order(self):
+        with patch("builtins.print") as mock_print:
+            ugly_print(["Eat", "Sleep"])
+        calls = [call.args[0] for call in mock_print.call_args_list]
+        assert calls == ["Eat", "Sleep"]
 
-# --------------------------------------------------------
-# integration
-# --------------------------------------------------------
 
